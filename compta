@@ -127,7 +127,7 @@ ajouter () {
     read argent
     args+=('-m' "$argent")
 
-    echo "💰 compte ayant reçu l'argent ?"
+    echo "💰 compte ayant reçu ou dépensé de l'argent ?"
     accounts=('on ne sait pas encore' 'créer un nouveau compte')
     readarray -t -s1 -O2 accounts <<< $(cut -f 4 /var/compta/transactions.tsv | sort -u)
     select account in "${accounts[@]}"
