@@ -123,8 +123,25 @@ ajouter () {
         args+=('-d' "$date")
     fi
 
-    echo "💶 Quel montant ? (indiquer + ou - devant le nombre)"
-    read argent
+    argent=''
+    while test -z "$argent"
+    do
+        echo "💶 Quel montant ? (un nombre entier précédé de + ou -)"
+        read argent
+
+        if ! [[ "$argent" =~ ^[-+][0-9]+$ ]]
+        then
+            if ! [[ "$argent" =~ ^[-+] ]]
+            then
+                echo '⚠️  le montant doit commencer par un + ou un -'
+            fi
+            if [[ "$argent" =~ [^-+0-9] ]]
+            then
+                echo '⚠️  caractère(s) invalide(s) : le montant doit être un entier (sans virgule)'
+            fi
+            argent=''
+        fi
+    done
     args+=('-m' "$argent")
 
     echo "💰 compte ayant reçu ou dépensé de l'argent ?"
