@@ -15,7 +15,7 @@ Usage: compta-ajouter [OPTION]...
 • -c CATEGORY   one of the following category: don|infra|adhesion|autre
   -d DATE       date in YYYY-MM-DD format - Optional: if not set, today is used
 • -i INFO       info
-  -m MONTANT    montant
+  -m MONTANT    montant - Integer with leading + or - 
   -x            check - Optional
   -y            do not ask for confirmation
 
@@ -70,7 +70,7 @@ do
             then
                 montant="$OPTARG"
             else
-                echo "invalid montant argument '${OPTARG}'"
+                echo "invalid montant argument '${OPTARG}', not matching [-+][0-9]+"
                 exit 1
             fi
         ;;
