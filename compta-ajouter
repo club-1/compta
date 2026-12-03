@@ -135,7 +135,7 @@ fi
 
 echo "$trans" | column -N id,date,montant,nom,effectué,catégorie,intitulé -ts $'\t'
 echo '----------------------------------------------------'
-echo "✒️  Voulez vous ajouter cette transaction ? (oui/non)"
+echo "✒️  Voulez vous ajouter cette transaction ? (oui/Non)"
 read consent
 case $consent in
 
